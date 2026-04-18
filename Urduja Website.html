@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urduja | Margaret Estelle Bias | Digital Gallery</title>
+    
+    <!-- Google Fonts for Elegant Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        museum: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                        },
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF37',
+                            dark: '#AA8C2C',
+                        },
+                        accent: {
+                            blue: '#1A2B4C',
+                            red: '#722F37',
+                            orange: '#D95C14'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        serif: ['Lora', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+        }
+
+        /* Abstract Painting Frame styling */
+        .art-frame {
+            box-shadow: 
+                inset 0 0 0 2px #1a1a1a,
+                inset 0 0 0 4px #D4AF37,
+                0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        /* Hotspot Animations */
+        .hotspot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .hotspot-core {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #D4AF37;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px #D4AF37;
+            transition: all 0.3s ease;
+        }
+
+        .hotspot-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            border: 2px solid #D4AF37;
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+            animation: pulse 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        .hotspot:hover .hotspot-core {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: #fff;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal Transitions */
+        #hotspot-modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #hotspot-modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #hotspot-modal:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-gold selection:text-museum-900">
+
+    <!-- Navigation / Header -->
+    <header class="fixed top-0 w-full z-40 bg-museum-900/90 backdrop-blur-md border-b border-white/5 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="font-display text-xl tracking-widest text-gold">The Sovereign's Blade</div>
+        <nav class="hidden md:flex gap-8 text-sm font-medium tracking-wide">
+            <a href="#exhibition" class="hover:text-gold transition-colors">The Exhibition</a>
+            <a href="#analysis" class="hover:text-gold transition-colors">Analysis</a>
+            <a href="#critique" class="hover:text-gold transition-colors">Critique</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section: Artwork Interactive Display -->
+        <section id="exhibition" class="min-h-screen pt-24 pb-12 px-4 md:px-8 flex flex-col items-center justify-center relative">
+            
+            <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- The Artwork -->
+                <div class="lg:col-span-7 flex justify-center reveal">
+                    <div class="w-full max-w-[400px] sm:max-w-[500px] art-frame bg-museum-800 relative group overflow-hidden" aria-label="Urduja by Margaret Estelle Bias">
+                        
+                        <!-- Actual Artwork Image -->
+                        <img src="https://i.imgur.com/UHQxzVs.jpeg" alt="Urduja oil painting" class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105">
+
+                        <!-- Interactive Hotspots calibrated for the actual image -->
+                        <!-- Face / Gaze -->
+                        <div class="hotspot" style="top: 30%; left: 50%;" onclick="openHotspot('gaze')" aria-label="Explore Gaze">
+                            <div class="hotspot-pulse"></div>
+                            <div class="hotspot-core"></div>
+                        </div>
+                        <!-- Hands / Kris -->
+                        <div class="hotspot" style="top: 53%; left: 45%;" onclick="openHotspot('kris')" aria-label="Explore Weapon">
+                            <div class="hotspot-pulse"></div>
+                            <div class="hotspot-core"></div>
+                        </div>
+                        <!-- Adornments / Earrings -->
+                        <div class="hotspot" style="top: 32%; left: 35%;" onclick="openHotspot('adornment')" aria-label="Explore Adornments">
+                            <div class="hotspot-pulse"></div>
+                            <div class="hotspot-core"></div>
+                        </div>
+                        <!-- Motifs / Baybayin -->
+                        <div class="hotspot" style="top: 80%; left: 50%;" onclick="openHotspot('motifs')" aria-label="Explore Motifs">
+                            <div class="hotspot-pulse"></div>
+                            <div class="hotspot-core"></div>
+                        </div>
+                        
+                        <!-- Overlay instruction -->
+                        <div class="absolute bottom-4 left-0 w-full text-center pointer-events-none opacity-60 transition-opacity duration-300 group-hover:opacity-0">
+                            <span class="text-xs tracking-widest uppercase bg-black/70 px-3 py-1 rounded-full backdrop-blur-sm text-white">Interact to Explore</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artwork Metadata & Interpretive Label -->
+                <div class="lg:col-span-5 flex flex-col justify-center reveal">
+                    
+                    <!-- Museum Plaque -->
+                    <div class="bg-museum-800 border border-white/10 p-8 rounded-sm shadow-2xl relative mb-12">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-gold"></div>
+                        <h1 class="font-display text-4xl lg:text-5xl font-bold mb-4 text-white">Urduja</h1>
+                        <div class="space-y-2 text-sm md:text-base font-medium text-gray-300">
+                            <p><span class="text-gray-500 w-24 inline-block">Artist</span> <span class="text-gold">Margaret Estelle Bias</span></p>
+                            <p><span class="text-gray-500 w-24 inline-block">Medium</span> Oil on Stretched Canvas</p>
+                            <p><span class="text-gray-500 w-24 inline-block">Dimensions</span> 96" x 48"</p>
+                        </div>
+                    </div>
+
+                    <!-- Interpretive Label -->
+                    <div class="relative px-6">
+                        <i class="ph-fill ph-quotes text-5xl text-gold/20 absolute -top-4 -left-2"></i>
+                        <p class="font-serif text-xl md:text-2xl leading-relaxed text-gray-200 italic relative z-10">
+                            Margaret Estelle Bias’s monumental oil painting resurrects the legendary warrior princess of Pangasinan, presenting to the viewer an unwavering gaze and a drawn traditional blade. Contextualizing pre-colonial power into complex indigenous art, this piece is a vibrant homage to female empowerment, prowess, and the interesting line between historical fact and enduring regional myth.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+                <i class="ph ph-caret-down text-3xl"></i>
+            </div>
+        </section>
+
+        <!-- Deep Dive Tabs Section -->
+        <section id="analysis" class="py-24 bg-museum-800 relative border-t border-white/5">
+            <!-- Decorative background element -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-[0.03]">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="bgPattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                            <path d="M50 0L100 50L50 100L0 50Z" fill="none" stroke="#ffffff" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#bgPattern)"/>
+                </svg>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-6 relative z-10 reveal">
+                
+                <!-- Tab Controls -->
+                <div class="flex flex-wrap border-b border-white/10 mb-12">
+                    <button class="tab-btn active px-6 py-4 font-display tracking-widest uppercase text-sm font-bold text-gold border-b-2 border-gold transition-all" data-target="tab-analysis">
+                        Artwork Analysis
+                    </button>
+                    <button class="tab-btn px-6 py-4 font-display tracking-widest uppercase text-sm font-bold text-gray-500 border-b-2 border-transparent hover:text-gray-300 transition-all" data-target="tab-critique">
+                        Artistic Critique & Design
+                    </button>
+                </div>
+
+                <!-- Tab Content: Analysis -->
+                <div id="tab-analysis" class="tab-pane active space-y-12 animate-fade-in">
+                    
+                    <div class="grid md:grid-cols-12 gap-8">
+                        <div class="md:col-span-4 border-l-2 border-accent-blue pl-4 h-max">
+                            <h3 class="font-display text-2xl text-white mb-2">Subject</h3>
+                            <p class="text-sm font-medium tracking-wider text-accent-blue uppercase">The Visual Narrative</p>
+                        </div>
+                        <div class="md:col-span-8 font-serif text-gray-300 leading-relaxed text-lg">
+                            <p>The painting centers on a commanding female figure, depicted from the thighs up, gripping a wavy-bladed sword with both hands as she draws it from its scabbard. She is adorned in pre-colonial regalia: a majestic gold headdress, large dangling earrings, layered gold necklaces, and gold bangles.</p>
+                            <p class="mt-4">Her attire consists of a vibrant blue short-sleeved top and a brown lower garment fastened by a deep red sash. Distinctive traditional tattoos embellish on her chest and arms. The background features a striking gradient of dawn or dusk skies, transitioning from deep blue to fiery orange. She is surrounded within a complex architectural frame decorated with intricate geometric patterns, floral designs, and what appears to be Baybayin script at the bottom center.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-12 gap-8">
+                        <div class="md:col-span-4 border-l-2 border-accent-red pl-4 h-max">
+                            <h3 class="font-display text-2xl text-white mb-2">Content</h3>
+                            <p class="text-sm font-medium tracking-wider text-accent-red uppercase">The Underlying Message</p>
+                        </div>
+                        <div class="md:col-span-8 font-serif text-gray-300 leading-relaxed text-lg">
+                            <p>The artwork emanates a sense of absolute sovereignty, vigilance, and protection. The direct and unblinking eye contact of the subject with the viewer bridges the gap between myth and reality and pushes the viewer to acknowledge her authority. The artist is showing a sense of constant preparedness and strength by presenting her in the act of unsheathing her weapon that looks like a kalis or sundang.</p>
+                            <p class="mt-4">This mirrors her legendary decree that she would not marry a suitor unless he could win her in a duel—a challenge that left her unmarried and fiercely independent as no man would want to be bested by a woman (Clark, 2017). It is a celebration of native identity and a strong feminist message, honoring the matrilineal strength and warrior spirit in Philippine folklore. In modern scholarly and social interpretations, Urduja is a symbolic subversion of patriarchal ideology, in which the male dominance is negated through the provision of an alternative reality in which female warriors—historically known as Kinalakian or Amazons—are held in high regard due to their masculine physique, prowess, and leadership (AsinBolo, 2022; Clark, 2017).</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-12 gap-8">
+                        <div class="md:col-span-4 border-l-2 border-gold pl-4 h-max">
+                            <h3 class="font-display text-2xl text-white mb-2">Context</h3>
+                            <p class="text-sm font-medium tracking-wider text-gold uppercase">Historical & Cultural</p>
+                        </div>
+                        <div class="md:col-span-8 font-serif text-gray-300 leading-relaxed text-lg">
+                            <p>The painting is a direct depiction of Princess Urduja, the name of which, according to Clark (2017) and Fernandez (2009), is believed to be of Indianized Sanskrit descent, derived from Udaya (rising sun) or Urja (breath or life force). She is a legendary heroine who was famously described by the 14th century Moroccan Muslim traveler Ibn Battuta as the ruler of the dynastic Kingdom of Tawalisi which is believed to be located in present-day Pangasinan. This particular geographic connection to Pangasinan was popularized by Jose Rizal and American historian Austin Craig who estimated the travel times and distances of Ibn Battuta; however, modern historians, such as Nicolas Zafra and Dr. Rosario Cortes, have aggressively challenged her biological authenticity with the Pangasinan claim being widely categorized as fakelore and that Tawalisi might have been located in Indochina, such as the Kingdom of Champa (AsinBolo, 2022; Clark, 2017; Fernandez, 2009).</p>
+                            <p class="mt-4">Moreover, the legacy of Urduja is deeply rooted in the spoken history of the Ibaloi tribes of the Cordilleras, they are genealogically descendants of a fiercely heroic woman called Deboxah, known to be the language counterpart of Urduja (Fernandez, 2009; Survival Arts, 2026). By integrating pre-Hispanic material, including the gold jewelry that represented the affluence of early Philippine society, the traditional tattoos representing courage and rank, and the native script, Bias anchors the myth in historical archaeological facts, including the 11th- and 12th-century items found in Bolinao, Pangasinan, which local researchers have utilized to justify the existence of her kingdom (AsinBolo, 2022; Survival Arts, 2026). Ultimately, the art serves as a cultural bridge, as it maintains and promotes the province’ lore into high art.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tab Content: Critique -->
+                <div id="tab-critique" class="tab-pane hidden space-y-12" style="display: none;">
+                    
+                    <div id="critique" class="mb-8">
+                        <h2 class="font-display text-3xl text-gold mb-8 text-center pb-4 border-b border-white/10 inline-block w-full">Elements and Principles of Design</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-museum-900 p-6 rounded-lg border border-white/5 hover:border-gold/30 transition-colors">
+                            <div class="text-gold mb-4"><i class="ph ph-scales text-4xl"></i></div>
+                            <h4 class="font-display text-xl mb-3">Symmetrical Balance & Emphasis</h4>
+                            <p class="font-serif text-gray-400 text-sm leading-relaxed">The composition is heavily grounded in formal symmetry. The central placement of Urduja creates a powerful, immovable focal point, emphasizing her stability and control. The surrounding borders act as an altar-like frame, elevating her figure to an iconic, almost divine status.</p>
+                        </div>
+
+                        <div class="bg-museum-900 p-6 rounded-lg border border-white/5 hover:border-gold/30 transition-colors">
+                            <div class="text-gold mb-4"><i class="ph ph-palette text-4xl"></i></div>
+                            <h4 class="font-display text-xl mb-3">Color Theory</h4>
+                            <p class="font-serif text-gray-400 text-sm leading-relaxed">Bias utilizes a highly effective complementary color scheme. The cool, royal blues of Urduja's garment fiercely contrast with the warm, radiant oranges and reds of the background sky. This contrast pushes the figure forward, making her "pop" from the canvas and intensifying her physical presence.</p>
+                        </div>
+
+                        <div class="bg-museum-900 p-6 rounded-lg border border-white/5 hover:border-gold/30 transition-colors">
+                            <div class="text-gold mb-4"><i class="ph ph-scribble-loop text-4xl"></i></div>
+                            <h4 class="font-display text-xl mb-3">Line and Pattern</h4>
+                            <p class="font-serif text-gray-400 text-sm leading-relaxed">There is a dynamic interplay between the flowing, fluid lines of the figure (her flowing hair, the curves of her face, the wavy blade) and the rigid, geometric precision of the border patterns. This contrasts human vitality against structured tradition.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 bg-gradient-to-br from-museum-700 to-museum-900 p-8 md:p-12 rounded-xl border border-white/10 relative overflow-hidden">
+                        <i class="ph ph-eye text-9xl absolute -bottom-10 -right-10 text-white/[0.03] pointer-events-none"></i>
+                        <h3 class="font-display text-2xl text-white mb-6">Visual Interpretation</h3>
+                        <p class="font-serif text-gray-300 leading-relaxed text-lg relative z-10">
+                            The massive 96" x 48" scale of the canvas is an intentional choice by Bias to force the viewer to look up to the figure physically mimicking the respect demanded by the ruler. The intricate framing is not merely decorative, but it acts as a bridge, inviting the modern viewer to look back into the mythical past. The oil medium allows for rich layering, bringing a sense of touch to the gold ornaments and the woven textures of her garments, rooted in a realistic and earthly element of the legend.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-museum-900 py-8 text-center border-t border-white/10">
+        <p class="font-display text-sm text-gray-500 tracking-widest uppercase">TEMPLATE LANG HINDI AKIN</p>
+        <p class="font-sans text-xs text-gray-600 mt-2">© 2026 Interactive Art Gallery. Content dedicated to "Urduja" by Margaret Estelle Bias.</p>
+    </footer>
+
+    <!-- Hotspot Modal Overlay -->
+    <div id="hotspot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-museum-800 border border-gold/30 rounded-lg shadow-2xl shadow-gold/10 w-full max-w-md relative overflow-hidden transform scale-95 transition-transform duration-300" id="modal-content">
+            <!-- Decorative header line -->
+            <div class="h-1 w-full bg-gradient-to-r from-accent-blue via-gold to-accent-red"></div>
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                <i class="ph ph-x text-2xl"></i>
+            </button>
+
+            <div class="p-8">
+                <div class="text-gold mb-4" id="modal-icon">
+                    <!-- Icon injected by JS -->
+                </div>
+                <h3 id="modal-title" class="font-display text-2xl text-white mb-4">Title</h3>
+                <p id="modal-text" class="font-serif text-gray-300 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // --- Data for Interactive Hotspots ---
+        const hotspotData = {
+            gaze: {
+                title: "Unwavering Sovereignty",
+                icon: '<i class="ph ph-eye text-4xl"></i>',
+                text: "The subject’s direct, unblinking eye contact bridges the gap between myth and reality. Paired with her majestic gold headdress, she commands the viewer, challenging the audience to recognize her absolute authority and vigilance."
+            },
+            kris: {
+                title: "The Drawn Blade",
+                icon: '<i class="ph ph-sword text-4xl"></i>',
+                text: "Depicted gripping a wavy-bladed sword with both hands as she draws it from its scabbard. This dynamic action conveys a state of perpetual readiness, showcasing the weapon that looks like a traditional kalis or sundang."
+            },
+            adornment: {
+                title: "Pre-Colonial Wealth",
+                icon: '<i class="ph ph-diamonds-four text-4xl"></i>',
+                text: "Adorned in pre-colonial regalia: large dangling earrings, layered gold necklaces, and gold bangles indicative of early Philippine wealth. Distinctive traditional tattoos embellish her chest, representing courage and rank."
+            },
+            motifs: {
+                title: "Anchored in Heritage",
+                icon: '<i class="ph ph-spiral text-4xl"></i>',
+                text: "Surrounded within a complex architectural frame. The rigid, geometric precision of the border patterns and Baybayin script contrasts human vitality against structured tradition, acting as a bridge to a mythical past."
+            }
+        };
+
+        // --- Modal Logic ---
+        const modal = document.getElementById('hotspot-modal');
+        const modalContent = document.getElementById('modal-content');
+        
+        function openHotspot(id) {
+            const data = hotspotData[id];
+            if(!data) return;
+
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-text').textContent = data.text;
+            document.getElementById('modal-icon').innerHTML = data.icon;
+            
+            modal.classList.remove('hidden');
+            // Slight delay to allow display:block to apply before scaling up
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // match CSS transition duration
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // --- Tab Logic ---
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active styling from all buttons
+                tabBtns.forEach(b => {
+                    b.classList.remove('text-gold', 'border-gold');
+                    b.classList.add('text-gray-500', 'border-transparent');
+                });
+                
+                // Add active styling to clicked button
+                btn.classList.remove('text-gray-500', 'border-transparent');
+                btn.classList.add('text-gold', 'border-gold');
+
+                // Hide all panes
+                tabPanes.forEach(pane => {
+                    pane.style.display = 'none';
+                    pane.classList.remove('active', 'animate-fade-in');
+                });
+
+                // Show target pane
+                const targetId = btn.getAttribute('data-target');
+                const targetPane = document.getElementById(targetId);
+                targetPane.style.display = 'block';
+                // Force reflow
+                void targetPane.offsetWidth;
+                targetPane.classList.add('active');
+            });
+        });
+
+        // --- Scroll Reveal Animation ---
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+    </script>
+</body>
+</html>
